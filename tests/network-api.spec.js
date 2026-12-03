@@ -8,9 +8,8 @@ test.describe('Network & API - Fetch Users', () => {
 
     // Test 1: Verify GET request
     test('should send a GET request when Fetch Users button is clicked',
-        async ({ page }) => {
+        async ({ networkPage }) => {
 
-            const networkPage = new NetworkPage(page);
 
             await networkPage.goto();
             await networkPage.openNetworkSection();
@@ -35,9 +34,8 @@ test.describe('Network & API - Fetch Users', () => {
 
     // Test 2: Verify API response
     test('should receive a successful response when fetching users',
-        async ({ page }) => {
+        async ({ networkPage }) => {
 
-            const networkPage = new NetworkPage(page);
 
             await networkPage.goto();
             await networkPage.openNetworkSection();
