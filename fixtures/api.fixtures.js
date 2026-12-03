@@ -72,8 +72,8 @@ export const test = base.extend({
                         Authorization: `Bearer ${accessToken}`
                     }
                 });
-
-            try {
+                
+      try {
                 await use(authenticatedApiRequest);
             }
             finally {
