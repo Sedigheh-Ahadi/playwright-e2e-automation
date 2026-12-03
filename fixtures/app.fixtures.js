@@ -1,7 +1,7 @@
 
 import { test as base, expect } from '@playwright/test';
 import { RegistrationPage } from '../pages/RegistrationPage.js';
-
+import { NetworkPage } from '../pages/NetworkPage.js';
 export const test = base.extend({
 
     // Fixture 1: Authenticated Page
@@ -58,6 +58,15 @@ export const test = base.extend({
         
         // Provide the RegistrationPage object to the test
         await use(registrationPage);
+    },
+
+    networkPage: async ({ authenticatedPage }, use) => {
+
+        // Create an instance of RegistrationPage
+        const networkPage = new NetworkPage(authenticatedPage);
+        
+        // Provide the RegistrationPage object to the test
+        await use(networkPage);
     }
 
 });
