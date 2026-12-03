@@ -3,6 +3,9 @@ import { test as base, expect } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { AuthAPI } from '../apis/AuthAPI.js';
 import { ProductsAPI } from '../apis/ProductsAPI.js';
+import { CartAPI } from '../apis/CartAPI.js';
+import { OrdersAPI } from '../apis/OrdersAPI.js';
+
 
 
 
@@ -69,8 +72,8 @@ export const test = base.extend({
                         Authorization: `Bearer ${accessToken}`
                     }
                 });
-
-            try {
+                
+      try {
                 await use(authenticatedApiRequest);
             }
             finally {
@@ -103,6 +106,27 @@ export const test = base.extend({
         },
         { scope: 'test' }
     ],
+      cartApi: [
+        async ({ apiRequest }, use) => {
+
+            const cartApi = new CartAPI(apiRequest);
+
+            await use(cartApi);
+
+        },
+        { scope: 'test' }
+    ],
+
+      orderApi: [
+        async ({ authenticatedApiRequest }, use) => {
+
+            const orderApi = new OrdersAPI(authenticatedApiRequest);
+
+            await use(orderApi);
+
+        },
+        { scope: 'test' }
+    ]
 
 });
 
