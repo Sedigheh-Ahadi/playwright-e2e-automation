@@ -1,6 +1,5 @@
 
-import { test, expect } from '@playwright/test';
-import { NetworkPage } from '../pages/NetworkPage.js';
+import { test, expect } from '../fixtures/app.fixtures.js';
 
 const USERS_API_URL = 'https://jsonplaceholder.typicode.com/users';
 
@@ -8,14 +7,13 @@ test.describe('Network & API - Fetch Users', () => {
 
     // Test 1: Verify GET request
     test('should send a GET request when Fetch Users button is clicked',
-        async ({ networkPage }) => {
-
+        async ({ networkPage, authenticatedPage }) => {
 
             await networkPage.goto();
             await networkPage.openNetworkSection();
 
             // Register request listener before clicking
-            const requestPromise = page.waitForRequest(request =>
+            const requestPromise = authenticatedPage.waitForRequest(request =>
                 request.url() === USERS_API_URL &&
                 request.method() === 'GET'
             );
@@ -34,14 +32,14 @@ test.describe('Network & API - Fetch Users', () => {
 
     // Test 2: Verify API response
     test('should receive a successful response when fetching users',
-        async ({ networkPage }) => {
+        async ({ networkPage, authenticatedPage }) => {
 
 
             await networkPage.goto();
             await networkPage.openNetworkSection();
 
             // Register response listener before clicking
-            const responsePromise = page.waitForResponse(response =>
+            const responsePromise = authenticatedPage.waitForResponse(response =>
                 response.url() === USERS_API_URL &&
                 response.request().method() === 'GET'
             );
