@@ -105,4 +105,8 @@ export class NetworkPage {
         await expect(this.postResult).toContainText(body);
     }
 
+    async expectFetchUsersErrorToShow() {
+    await expect(this.page.getByTestId('fetch-users-status'))
+        .toContainText(/error|failed|network/i);
+}
 }

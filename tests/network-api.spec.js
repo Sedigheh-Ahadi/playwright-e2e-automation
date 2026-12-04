@@ -109,5 +109,87 @@ test.describe('Network & API - Fetch Users', () => {
             postData.body
         );
     });
- 
+
+
+    test('should display mocked users using route.fulfill',
+        async ({ networkPage, authenticatedPage }) => {
+
+            const mockUsers = [
+                {
+                    id: 101,
+                    name: 'Mocked User',
+                    username: 'mockuser',
+                    email: 'mock@example.com'
+                },
+                {
+                    id: 102,
+                    name: 'Test User',
+                    username: 'testuser',
+                    email: 'test@example.com'
+                }
+            ];
+
+            await networkPage.goto();
+            await networkPage.openNetworkSection();
+
+            // Intercept the GET request
+            await authenticatedPage.route(
+                USERS_API_URL,
+                async route => {
+
+                    await route.fulfill({
+                        status: 200,
+                        contentType: 'application/json',
+                        body: JSON.stringify(mockUsers)
+                    });
+
+                }
+            );
+
+            await networkPage.fetchUsers();
+
+            // Verify mocked data is displayed
+            await expect(
+                authenticatedPage.getByTestId('fetch-users-result')
+            ).toContainText('Mocked User');
+
+        }
+    );
+
+    test('should handle network failure when fetching users',
+        async ({ networkPage, authenticatedPage }) => {
+
+            await networkPage.goto();
+            await networkPage.openNetworkSection();
+
+            // 1. Intercept the API request
+            await authenticatedPage.route(USERS_API_URL, async route => {
+
+                // 2. Simulate an internet connection failure
+                await route.abort('internetdisconnected');
+
+            });
+
+            // 3. Listen for the failed request
+            const failedRequestPromise = authenticatedPage.waitForEvent(
+                'requestfailed',
+                request => request.url() === USERS_API_URL
+            );
+
+            // 4. Click Fetch Users
+            await networkPage.fetchUsers();
+
+            // 5. Wait for the failed request
+            const failedRequest = await failedRequestPromise;
+
+            // 6. Verify that the request failed
+            expect(failedRequest.url()).toBe(USERS_API_URL);
+            expect(failedRequest.failure()).toBeTruthy();
+
+            // 7. Verify that the UI displays an error
+            await networkPage.expectFetchUsersErrorToShow();
+
+        }
+    );
+
 });
