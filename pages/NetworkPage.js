@@ -33,7 +33,7 @@ export class NetworkPage {
 
     async goto() {
 
-        await this.page.goto('https://playwrightlab.github.io/');
+        await this.page.goto('/');
 
     }
 
