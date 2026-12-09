@@ -10,7 +10,7 @@ import { OrdersAPI } from '../apis/OrdersAPI.js';
 
 
 
-const BASE_URL = 'https://simple-grocery-store-api.glitch.me';
+const BASE_URL = process.env.API_BASE_URL;
 
 export const test = base.extend({
 

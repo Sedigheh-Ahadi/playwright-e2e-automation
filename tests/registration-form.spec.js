@@ -165,7 +165,7 @@ test.describe('Registration Form Validation', () => {
   });
 
 
-  test.only('08-should allow selecting a country from the dropdown', async ({ registrationPage }) => {
+  test('08-should allow selecting a country from the dropdown', async ({ registrationPage }) => {
 
 
     // Verify the default value

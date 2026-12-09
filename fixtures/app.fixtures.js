@@ -5,19 +5,19 @@ import { NetworkPage } from '../pages/NetworkPage.js';
 export const test = base.extend({
 
     // Fixture 1: Authenticated Page
-    authenticatedPage: async ({ browser }, use) => {
+    authenticatedPage: async ({ browser ,baseURL}, use) => {
 
         // Create a new browser context
         const context = await browser.newContext({
 
-            baseURL: 'https://playwrightlab.github.io',
+            baseURL: baseURL,
 
             // Inject authentication data into local storage
             storageState: {
                 cookies: [],
                 origins: [
                     {
-                        origin: 'https://playwrightlab.github.io',
+                        origin: baseURL,
 
                         localStorage: [
                             {

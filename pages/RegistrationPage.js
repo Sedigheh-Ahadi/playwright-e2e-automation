@@ -50,7 +50,7 @@ export class RegistrationPage {
 
     // Navigation
     async goto() {
-        await this.page.goto('https://playwrightlab.github.io');
+        await this.page.goto('/');
     }
 
     // Fill required fields
