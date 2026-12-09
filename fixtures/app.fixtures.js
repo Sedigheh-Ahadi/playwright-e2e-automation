@@ -2,10 +2,13 @@
 import { test as base, expect } from '@playwright/test';
 import { RegistrationPage } from '../pages/RegistrationPage.js';
 import { NetworkPage } from '../pages/NetworkPage.js';
+import { ShoppingPage } from '../pages/ShoppingPage.js';
+
+
 export const test = base.extend({
 
     // Fixture 1: Authenticated Page
-    authenticatedPage: async ({ browser ,baseURL}, use) => {
+    authenticatedPage: async ({ browser, baseURL }, use) => {
 
         // Create a new browser context
         const context = await browser.newContext({
@@ -55,7 +58,7 @@ export const test = base.extend({
 
         // Create an instance of RegistrationPage
         const registrationPage = new RegistrationPage(authenticatedPage);
-        
+
         // Provide the RegistrationPage object to the test
         await use(registrationPage);
     },
@@ -64,11 +67,18 @@ export const test = base.extend({
 
         // Create an instance of RegistrationPage
         const networkPage = new NetworkPage(authenticatedPage);
-        
+
         // Provide the RegistrationPage object to the test
         await use(networkPage);
-    }
+    },
+    shoppingPage: async ({ authenticatedPage }, use) => {
 
+        // Create an instance of RegistrationPage
+        const shoppingPage = new ShoppingPage(authenticatedPage);
+
+        // Provide the RegistrationPage object to the test
+        await use(shoppingPage);
+    }
 });
 
 export { expect };
