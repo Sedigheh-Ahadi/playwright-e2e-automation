@@ -29,4 +29,11 @@ export class ShoppingPage {
     async goto() {
         await this.page.goto('/');
     }
+
+     async openShoppingSection() {
+
+        await this.products.scrollIntoViewIfNeeded();
+
+    }
+    
 }
