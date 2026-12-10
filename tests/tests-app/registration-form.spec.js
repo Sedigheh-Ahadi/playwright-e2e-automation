@@ -1,6 +1,6 @@
 
 import { beforeEach } from 'node:test';
-import { test, expect } from '../fixtures/app.fixtures.js';
+import { test, expect } from '../../fixtures/app.fixtures.js';
 
 test.beforeEach(async ({ registrationPage }) => {
 
