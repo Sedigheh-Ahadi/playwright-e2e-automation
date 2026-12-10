@@ -1,5 +1,5 @@
 
-import { test, expect } from '../fixtures/app.fixtures.js';
+import { test, expect } from '../../fixtures/app.fixtures.js';
 
 const USERS_API_URL = 'https://jsonplaceholder.typicode.com/users';
 
